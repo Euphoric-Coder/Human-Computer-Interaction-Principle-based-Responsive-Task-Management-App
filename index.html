@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskEase — Simple Task Management App</title>
+    <!-- Style Sheet Link -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body role="application">
+    <header class="app-header" role="banner">
+      <h1>TaskEase</h1>
+    </header>
+
+    <main class="container" role="main" aria-labelledby="appTitle">
+      <!-- Add New Task Form -->
+      <section aria-label="Add new task section">
+        <div class="card">
+          <h2>Add New Task</h2>
+          <form id="newTaskForm" aria-labelledby="addTaskHeading" role="form">
+            <label for="newTaskTitle">Title <span class="req">*</span></label>
+            <input
+              id="newTaskTitle"
+              type="text"
+              placeholder="Enter your task title..."
+              required
+              aria-required="true"
+              aria-describedby="titleHelp"
+            />
+            <label for="newTaskDescription">Description</label>
+            <textarea
+              id="newTaskDescription"
+              rows="4"
+              placeholder="Add optional description..."
+              aria-describedby="descriptionHelp"
+            ></textarea>
+            <button
+              type="submit"
+              class="btn btn-primary"
+              style="width: 100%"
+              aria-label="Add new task"
+            >
+              + Add Task
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Task List -->
+      <section aria-label="Task list section">
+        <div class="card">
+          <div class="task-list-heading">
+            <h2>Your Tasks</h2>
+            <div class="individual-task">
+              <select id="sortSelect" aria-labelledby="taskListHeading">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="alphabetical">A–Z</option>
+              </select>
+              <button
+                id="deleteAllBtn"
+                class="delete-btn-outline"
+                aria-label="Delete all tasks"
+                style="display: flex; align-items: center; gap: 5px"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-eraser-icon lucide-eraser"
+                >
+                  <path
+                    d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"
+                  />
+                  <path d="m5.082 11.09 8.828 8.828" />
+                </svg>
+                Delete All
+              </button>
+            </div>
+          </div>
+          <div id="taskList" class="task-list"></div>
+          <div
+            id="emptyState"
+            class="empty-state"
+            role="note"
+            aria-live="polite"
+          >
+            No tasks yet.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Feedback Banner -->
+    <div
+      id="feedback"
+      class="feedback"
+      aria-live="assertive"
+      role="status"
+    ></div>
+
+    <!-- Deletion Confirmation Modal with Cancel/Delete Buttons -->
+    <div
+      id="confirmModal"
+      class="modal"
+      aria-modal="true"
+      aria-labelledby="confirmTitle"
+      aria-describedby="confirmMessage"
+    >
+      <div class="modal-content">
+        <h3 id="confirmTitle">Confirm Action</h3>
+        <p id="confirmMessage">Are you sure?</p>
+        <div class="modal-actions">
+          <button
+            id="confirmCancelBtn"
+            class="btn btn-secondary"
+            aria-label="Cancel deletion"
+          >
+            Cancel
+          </button>
+          <button
+            id="confirmConfirmBtn"
+            class="btn btn-danger"
+            aria-label="Confirm deletion"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Script File -->
+    <script src="script.js"></script>
+  </body>
+</html>
