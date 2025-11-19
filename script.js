@@ -252,7 +252,7 @@ document.getElementById("sortSelect").onchange = (e) => {
 // Event Listener for Delete All Button
 document.getElementById("deleteAllBtn").onclick = deleteAll;
 
-// ENTER to Add Task (even inside description)
+// Keyboard Shortcuts for Save and Cancel
 document
   .getElementById("newTaskForm")
   .addEventListener("keydown", function (e) {
@@ -263,7 +263,6 @@ document
     }
   });
 
-// ENTER to Save Task when editing
 document.addEventListener("keydown", function (e) {
   // Only apply inside edit mode
   if (
